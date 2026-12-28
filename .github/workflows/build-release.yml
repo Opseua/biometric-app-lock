@@ -1,4 +1,4 @@
-name: Build signed release APK
+name: Gerar apk com novos recursos
 
 on:
   workflow_dispatch:
