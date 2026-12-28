@@ -24,7 +24,8 @@ private const val LOCK_CMD_APP_MANAGER = "eu.hxreborn.biometricapplock.action.AP
 
 // Any app can send these broadcasts, so the token is the only protection.
 // Only its SHA-256 is stored here, so this file is safe in a public repository.
-private const val LOCK_CMD_TOKEN_SHA256 = "d6ddd0b8b765876a5c6b1f89a8cf42e734c34b658a8be0f2b2c201fc99a62cf9"
+private const val LOCK_CMD_TOKEN_SHA256 =
+    "d6ddd0b8b765876a5c6b1f89a8cf42e734c34b658a8be0f2b2c201fc99a62cf9"
 
 /**
  * Extras:
@@ -84,7 +85,8 @@ class LockCommandReceiver : BroadcastReceiver() {
                 "install" to Prefs.REQUIRE_BIOMETRIC_INSTALL,
                 "uninstall" to Prefs.REQUIRE_BIOMETRIC_UNINSTALL,
             ).mapNotNull { (name, spec) ->
-                val value = intent.getStringExtra(name)?.trim()?.lowercase() ?: return@mapNotNull null
+                val value =
+                    intent.getStringExtra(name)?.trim()?.lowercase() ?: return@mapNotNull null
                 if (value !in setOf("on", "off", "toggle")) {
                     ignore("invalid $name '$value'")
                     return@mapNotNull null
@@ -134,7 +136,13 @@ class LockCommandReceiver : BroadcastReceiver() {
                 override fun onServiceDied(service: XposedService) = Unit
             }
         app.addServiceListener(listener)
-        if (!bound.await(timeoutMs, TimeUnit.MILLISECONDS)) ignore("service not bound, saved locally only")
+        if (!bound.await(
+                timeoutMs,
+                TimeUnit.MILLISECONDS,
+            )
+        ) {
+            ignore("service not bound, saved locally only")
+        }
         app.removeServiceListener(listener)
     }
 
